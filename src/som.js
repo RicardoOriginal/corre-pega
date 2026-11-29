@@ -55,6 +55,10 @@ export const Som = {
   pulo() {
     tocar(350, 0.15, 'square', 0.05, 700);
   },
+  apito() {
+    tocar(2400, 0.12, 'sine', 0.06);
+    setTimeout(() => tocar(2400, 0.3, 'sine', 0.06), 160);
+  },
   batida() {
     tocar(220, 0.5, 'sawtooth', 0.1, 40);
   },

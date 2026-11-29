@@ -28,10 +28,19 @@ export const CONFIG = {
   // Chance (de 0 a 1) de aparecer um arco de moedas em cima do obstáculo
   chanceDeArcoDeMoedas: 0.6,
 
+  // ---------- Policial ----------
+  policial: {
+    aparece: true, // false = tira o policial do jogo
+    distancia: 95, // quantos pixels ele fica atrás do jogador
+    frases: ['PARE!', 'Volta aqui!', 'Pega ladrão!', 'Devolve as moedas!'],
+    segundosEntreFrases: 4,
+  },
+
   // ---------- Cores (formato 0xRRGGBB) ----------
   cores: {
     ceu: 0x87ceeb,
     jogador: 0xff5252, // roupa do personagem
+    policial: 0x1a3a8f, // uniforme do policial
     pele: 0xffd7a8,
     grama: 0x4caf50,
     terra: 0x8d5524,

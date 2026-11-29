@@ -42,6 +42,8 @@ Salve qualquer arquivo e o jogo atualiza sozinho.
 5. "Adicione um passarinho voando como novo obstáculo."
 6. "Dê 3 vidas ao jogador em vez de perder na primeira batida."
 7. "Mostre a distância percorrida em metros."
+8. "Invente novas frases para o policial." (dica: estão em `src/config.js`)
+9. "A cada batida, o policial chega mais perto. Na terceira, ele pega o jogador."
 
 Dica: peça para a IA **explicar** o que mudou antes de aceitar. Assim se aprende de verdade.
 

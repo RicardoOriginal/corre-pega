@@ -39,6 +39,9 @@ export class Jogo extends Phaser.Scene {
     this.jogador.body.setSize(26, 46).setOffset(7, 4);
     this.physics.add.collider(this.jogador, this.chao);
 
+    // ---------- Policial (corre atrás do jogador) ----------
+    if (CONFIG.policial.aparece) this.criarPolicial();
+
     // ---------- Grupos de moedas e obstáculos ----------
     this.grupoMoedas = this.physics.add.group({ allowGravity: false, immovable: true });
     this.grupoObstaculos = this.physics.add.group({ allowGravity: false, immovable: true });
@@ -65,7 +68,7 @@ export class Jogo extends Phaser.Scene {
     this.time.addEvent({ delay: 120, loop: true, callback: () => (this.passo = 1 - this.passo) });
   }
 
-  update(_tempo, delta) {
+  update(tempo, delta) {
     if (this.acabou) return;
     const segundos = delta / 1000;
 
@@ -106,6 +109,61 @@ export class Jogo extends Phaser.Scene {
     } else {
       this.jogador.setTexture('jogador-pulando');
     }
+
+    if (this.policial) this.atualizarPolicial(tempo);
+  }
+
+  criarPolicial() {
+    const xBase = this.jogador.x - CONFIG.policial.distancia;
+    this.policial = this.physics.add.sprite(xBase, this.topoDoChao - 26, 'policial-correndo-1');
+    this.policial.body.setSize(26, 48).setOffset(7, 4);
+    this.physics.add.collider(this.policial, this.chao);
+
+    // Balão de fala em cima do policial
+    this.balao = this.add
+      .text(0, 0, '', {
+        fontFamily: 'Arial Black, Arial, sans-serif',
+        fontSize: '16px',
+        color: '#000000',
+        backgroundColor: '#ffffff',
+        padding: { x: 8, y: 4 },
+      })
+      .setOrigin(0.2, 1)
+      .setDepth(5)
+      .setVisible(false);
+
+    this.time.addEvent({
+      delay: CONFIG.policial.segundosEntreFrases * 1000,
+      loop: true,
+      callback: () => !this.acabou && this.policialFala(Phaser.Utils.Array.GetRandom(CONFIG.policial.frases), 1200),
+    });
+  }
+
+  atualizarPolicial(tempo) {
+    const p = this.policial;
+
+    // Vai um pouquinho para frente e para trás, como se estivesse quase alcançando
+    p.x = this.jogador.x - CONFIG.policial.distancia + Math.sin(tempo / 600) * 12;
+
+    // Pula sozinho quando um obstáculo está chegando perto dele
+    const noChao = p.body.blocked.down || p.body.touching.down;
+    if (noChao) {
+      const obstaculoPerto = this.grupoObstaculos.getChildren().some((o) => {
+        const distancia = /** @type {Phaser.GameObjects.Sprite} */ (o).x - p.x;
+        return distancia > 0 && distancia < this.velocidade * 0.35;
+      });
+      if (obstaculoPerto) p.setVelocityY(-CONFIG.forcaDoPulo);
+    }
+
+    p.setTexture(noChao ? (this.passo ? 'policial-correndo-1' : 'policial-correndo-2') : 'policial-pulando');
+    this.balao.setPosition(p.x - 10, p.y - 30);
+  }
+
+  policialFala(frase, duracao) {
+    this.balao.setText(frase).setVisible(true);
+    this.time.delayedCall(duracao, () => {
+      if (!this.acabou) this.balao.setVisible(false);
+    });
   }
 
   pular() {
@@ -169,7 +227,27 @@ export class Jogo extends Phaser.Scene {
     this.physics.pause();
     this.jogador.setTint(0xff0000);
     this.cameras.main.shake(250, 0.01);
-    this.time.delayedCall(700, () => {
+
+    let espera = 700;
+    if (this.policial) {
+      // O policial alcança o jogador
+      espera = 1500;
+      this.policial.setTexture('policial-correndo-1');
+      this.tweens.add({
+        targets: this.policial,
+        x: this.jogador.x - 30,
+        y: this.topoDoChao - 26,
+        duration: 500,
+        ease: 'Quad.easeIn',
+        onUpdate: () => this.balao.setPosition(this.policial.x - 10, this.policial.y - 30),
+        onComplete: () => {
+          Som.apito();
+          this.policialFala('PEGUEI!', espera);
+        },
+      });
+    }
+
+    this.time.delayedCall(espera, () => {
       this.scene.pause();
       this.scene.launch('FimDeJogo', { moedas: this.moedas });
     });

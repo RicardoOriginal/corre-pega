@@ -34,6 +34,46 @@ export function criarTexturas(cena) {
   desenharJogador('jogador-correndo-2', [[11, 10], [23, 14]]);
   desenharJogador('jogador-pulando', [[9, 10], [25, 10]]);
 
+  // ---------- Policial (3 desenhos: correndo 1, correndo 2 e pulando) ----------
+  const desenharPolicial = (chave, pernas, bracoX) => {
+    g.clear();
+    // pernas
+    g.fillStyle(0x212121);
+    pernas.forEach(([x, altura]) => g.fillRoundedRect(x, 38, 7, altura, 3));
+    // braço (balança enquanto corre)
+    g.fillStyle(c.policial);
+    g.fillRoundedRect(bracoX, 24, 6, 14, 3);
+    // corpo (uniforme)
+    g.fillStyle(c.policial);
+    g.fillRoundedRect(8, 20, 24, 22, 6);
+    // cinto
+    g.fillStyle(0x212121);
+    g.fillRect(8, 34, 24, 3);
+    // distintivo
+    g.fillStyle(0xffd700);
+    g.fillCircle(25, 26, 3);
+    // cabeça
+    g.fillStyle(c.pele);
+    g.fillCircle(20, 15, 10);
+    // bigode
+    g.fillStyle(0x4e342e);
+    g.fillRect(21, 19, 9, 3);
+    // olho
+    g.fillStyle(0x000000);
+    g.fillCircle(25, 13, 2);
+    // quepe
+    g.fillStyle(c.policial);
+    g.fillRect(8, 2, 24, 8);
+    g.fillStyle(0x111111);
+    g.fillRect(16, 9, 20, 3);
+    g.fillStyle(0xffd700);
+    g.fillRect(18, 4, 4, 4);
+    g.generateTexture(chave, 40, 52);
+  };
+  desenharPolicial('policial-correndo-1', [[11, 14], [23, 10]], 5);
+  desenharPolicial('policial-correndo-2', [[11, 10], [23, 14]], 29);
+  desenharPolicial('policial-pulando', [[9, 10], [25, 10]], 30);
+
   // ---------- Moeda ----------
   g.clear();
   g.fillStyle(0xb8860b);
