@@ -90,3 +90,4 @@ Hoje os desenhos são feitos por código em `src/texturas.js`. Para usar uma ima
    }
    ```
 3. Apague o desenho com o mesmo nome em `texturas.js`.
+# corre-pega
