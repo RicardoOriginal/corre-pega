@@ -1,6 +1,7 @@
 import * as Phaser from 'phaser';
 import { CONFIG } from '../config.js';
 import { lerRecorde, salvarRecorde } from '../recorde.js';
+import { criarBotaoDeSom } from '../botaoDeSom.js';
 
 export class FimDeJogo extends Phaser.Scene {
   constructor() {
@@ -33,7 +34,7 @@ export class FimDeJogo extends Phaser.Scene {
       .setOrigin(0.5);
 
     const denovo = this.add
-      .text(meio, 330, '↻ JOGAR DE NOVO', {
+      .text(meio, 330, '↻ deseja jogar novamente', {
         fontFamily: 'Arial Black, Arial, sans-serif',
         fontSize: '28px',
         color: '#ffffff',
@@ -42,6 +43,8 @@ export class FimDeJogo extends Phaser.Scene {
       })
       .setOrigin(0.5);
     this.tweens.add({ targets: denovo, scale: 1.08, yoyo: true, repeat: -1, duration: 500 });
+
+    criarBotaoDeSom(this);
 
     // Espera um pouquinho para o toque que causou a batida não reiniciar sem querer
     this.time.delayedCall(500, () => {

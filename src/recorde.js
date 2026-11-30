@@ -1,6 +1,6 @@
 // Guarda o recorde no próprio aparelho (funciona no navegador e no app).
 
-const CHAVE = 'corre-pega-recorde';
+const CHAVE = 'corre-pega-pintar-recorde';
 
 export function lerRecorde() {
   return Number(localStorage.getItem(CHAVE)) || 0;
